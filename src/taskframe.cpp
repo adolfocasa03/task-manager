@@ -134,13 +134,6 @@ void TaskFrame::onplusBtn() {
     if(count < 10) {
         taskwidget* task = new taskwidget(taskBlock);
         lay->insertWidget(count,task);
-
-        // Quando il task viene eliminato lo tolgo dal layout e aggiorno il contatore
-        connect(task, &taskwidget::removed, this, [this, lay, task]() {
-            lay->removeWidget(task);
-            task->hide();
-            refreshCount();
-        });
         refreshCount();
     }
 }
