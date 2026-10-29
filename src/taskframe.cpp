@@ -133,6 +133,7 @@ void TaskFrame::onplusBtn() {
     count = lay->count()-1;
     if(count < 10) {
         taskwidget* task = new taskwidget(taskBlock);
+        connect(task, &QObject::destroyed, this, [this]() { refreshCount(); }, Qt::QueuedConnection);
         lay->insertWidget(count,task);
         refreshCount();
     }
