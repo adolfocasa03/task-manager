@@ -1,5 +1,6 @@
 #include "./libs/taskframe.h"
 #include <QLocale>
+#include <QTimer>
 
 TaskFrame::TaskFrame(QWidget *parent)
     : QWidget{parent}
@@ -124,7 +125,7 @@ void TaskFrame::deleteFrame() {
 
 void TaskFrame::refreshCount() {
     QVBoxLayout* lay = qobject_cast<QVBoxLayout*>(taskBlock->layout());
-    count = lay->count()-1;
+    count = qMax(0, lay->count() - 1);
     notescount->setText(QString("%1/10").arg(QString::number(count)));
 }
 
@@ -134,6 +135,9 @@ void TaskFrame::onplusBtn() {
     if(count < 10) {
         taskwidget* task = new taskwidget(taskBlock);
         lay->insertWidget(count,task);
+        connect(task, &QObject::destroyed, this, [this]() {
+            QTimer::singleShot(0, this, &TaskFrame::refreshCount);
+        });
         refreshCount();
     }
 }
