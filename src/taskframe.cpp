@@ -134,6 +134,10 @@ void TaskFrame::onplusBtn() {
     if(count < 10) {
         taskwidget* task = new taskwidget(taskBlock);
         lay->insertWidget(count,task);
+        connect(task, &taskwidget::removed, this, [this, task, lay]() {
+            lay->removeWidget(task);
+            refreshCount();
+        });
         refreshCount();
     }
 }
