@@ -23,10 +23,23 @@
    <string notr="true">background-color: rgb(20,20,20);</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QHBoxLayout" name="horizontalLayout">
+  <layout class="QVBoxLayout" name="verticalLayout">
     <property name="sizeConstraint">
      <enum>QLayout::SetMinimumSize</enum>
     </property>
+   <item>
+    <widget class="QLineEdit" name="taskSearchLineEdit">
+    <property name="placeholderText">
+     <string>Search tasks...</string>
+    </property>
+    <property name="clearButtonEnabled">
+     <bool>true</bool>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit { color: white; background-color: rgb(35,35,35); border: 1px solid rgb(75,75,75); border-radius: 4px; padding: 6px; }</string>
+    </property>
+    </widget>
+   </item>
     <item>
      <widget class="QScrollArea" name="scrollArea">
       <property name="sizeAdjustPolicy">
