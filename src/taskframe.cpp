@@ -141,6 +141,7 @@ void TaskFrame::onplusBtn() {
             task->hide();
             refreshCount();
         });
+        emit taskCreated(task);
         refreshCount();
     }
 }

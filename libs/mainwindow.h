@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QLineEdit>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +22,9 @@ private slots:
     void on_actionAdd_Task_triggered();
 
 private:
+    void updateTaskSearch(const QString& text);
+
     Ui::MainWindow *ui;
+    QLineEdit* searchEdit;
 };
 #endif // MAINWINDOW_H

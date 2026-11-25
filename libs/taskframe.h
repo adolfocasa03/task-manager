@@ -35,6 +35,7 @@ public:
     void changeLabelsColor(QLabel* label, QRgb rgb);
     void refreshCount();
 signals:
+    void taskCreated(taskwidget* task);
 
 private:
     QGroupBox* gb;
