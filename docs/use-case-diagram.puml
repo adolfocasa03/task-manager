@@ -1,0 +1,24 @@
+@startuml
+left to right direction
+actor "Utente" as User
+
+rectangle "Task Manager" {
+  usecase "Creare un gruppo\ndi attività" as UC01
+  usecase "Rinominare un\ngruppo" as UC02
+  usecase "Impostare la scadenza\ndi un gruppo" as UC03
+  usecase "Aggiungere un'attività\na un gruppo" as UC04
+  usecase "Modificare un'attività" as UC05
+  usecase "Contrassegnare un'attività\ncome completata" as UC06
+  usecase "Eliminare un'attività" as UC07
+  usecase "Eliminare un gruppo" as UC08
+}
+
+User -- UC01
+User -- UC02
+User -- UC03
+User -- UC04
+User -- UC05
+User -- UC06
+User -- UC07
+User -- UC08
+@enduml
