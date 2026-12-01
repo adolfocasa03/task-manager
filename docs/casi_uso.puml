@@ -1,0 +1,156 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Utente" as Utente
+
+rectangle "Task Manager" {
+  usecase "Aggiungere un gruppo di task" as UC1
+  usecase "Modificare il nome del gruppo" as UC2
+  usecase "Modificare la data di scadenza" as UC3
+  usecase "Aggiungere un task al gruppo" as UC4
+  usecase "Impostare il nome del task" as UC5
+  usecase "Impostare la descrizione del task" as UC6
+  usecase "Completare un task" as UC7
+  usecase "Rimuovere un task dal gruppo" as UC8
+  usecase "Eliminare un gruppo di task" as UC9
+}
+
+Utente --> UC1
+Utente --> UC2
+Utente --> UC3
+Utente --> UC4
+Utente --> UC5
+Utente --> UC6
+Utente --> UC7
+Utente --> UC8
+Utente --> UC9
+
+UC4 ..> UC5 : <<include>>
+UC4 ..> UC6 : <<include>>
+
+newpage
+title Documentazione dei casi d'uso
+
+usecase UC1 as "UC1 - Aggiungere un gruppo di task
+--
+Attore: Utente
+Precondizioni: Applicazione avviata; l'area principale è visibile.
+Sequenza principale:
+1. L'utente seleziona l'azione Add Task nella barra degli strumenti.
+2. Il sistema crea un nuovo TaskFrame.
+3. Il sistema mostra il nuovo gruppo nell'area centrale, con nome predefinito 'New Task Group', data predefinita 'Due: 1 Jan' e contatore '0/10'.
+Sequenze alternative:
+A1. L'utente può creare ulteriori gruppi ripetendo la stessa azione.
+Postcondizioni: È presente un nuovo gruppo vuoto nell'area principale.
+"
+
+usecase UC2 as "UC2 - Modificare il nome del gruppo
+--
+Attore: Utente
+Precondizioni: Esiste almeno un gruppo di task.
+Sequenza principale:
+1. L'utente seleziona il campo di testo del nome del gruppo.
+2. L'utente inserisce il nuovo nome.
+3. Il sistema aggiorna il testo mostrato nel gruppo.
+Sequenze alternative:
+A1. Il sistema limita il nome del gruppo a 20 caratteri.
+A2. Se non viene inserito alcun testo, il nome resta vuoto fino alla successiva modifica.
+Postcondizioni: Il nuovo nome del gruppo è visualizzato nel relativo campo.
+"
+
+usecase UC3 as "UC3 - Modificare la data di scadenza
+--
+Attore: Utente
+Precondizioni: Esiste almeno un gruppo di task.
+Sequenza principale:
+1. L'utente apre il menu del gruppo tramite il pulsante a tre punti.
+2. L'utente seleziona Edit Date.
+3. Il sistema apre la finestra del calendario.
+4. L'utente seleziona una data e preme Edit.
+5. Il sistema registra la data e visualizza nel gruppo la voce 'Due: d MMM', nel formato locale.
+Sequenze alternative:
+A1. L'utente chiude la finestra del calendario senza confermare: il sistema mantiene invariata la data precedente.
+Postcondizioni: La data di scadenza del gruppo è aggiornata.
+"
+
+usecase UC4 as "UC4 - Aggiungere un task al gruppo
+--
+Attore: Utente
+Precondizioni: Esiste almeno un gruppo e il gruppo contiene meno di 10 task.
+Sequenza principale:
+1. L'utente preme il pulsante con simbolo '+' nel gruppo.
+2. Il sistema crea un nuovo task con nome 'New Task' e descrizione 'Task Description'.
+3. Il sistema aggiunge il task al gruppo e aggiorna il contatore di task.
+Sequenze alternative:
+A1. Il gruppo contiene già 10 task: il sistema non aggiunge altri task.
+Postcondizioni: Il nuovo task è visualizzato nel gruppo e il contatore è incrementato.
+"
+
+usecase UC5 as "UC5 - Impostare il nome del task
+--
+Attore: Utente
+Precondizioni: Esiste almeno un task nel gruppo.
+Sequenza principale:
+1. L'utente seleziona il campo di testo del nome del task.
+2. L'utente inserisce il nome desiderato.
+3. Il sistema aggiorna il testo mostrato nel task.
+Sequenze alternative:
+A1. Il sistema limita il nome del task a 25 caratteri.
+A2. Se non viene inserito alcun testo, il nome resta vuoto fino alla successiva modifica.
+Postcondizioni: Il nuovo nome del task è visualizzato nel relativo campo.
+"
+
+usecase UC6 as "UC6 - Impostare la descrizione del task
+--
+Attore: Utente
+Precondizioni: Esiste almeno un task nel gruppo.
+Sequenza principale:
+1. L'utente seleziona il campo di testo della descrizione del task.
+2. L'utente inserisce la descrizione desiderata.
+3. Il sistema aggiorna il testo mostrato nel task.
+Sequenze alternative:
+A1. Il sistema limita la descrizione del task a 30 caratteri.
+A2. Se non viene inserito alcun testo, la descrizione resta vuota fino alla successiva modifica.
+Postcondizioni: La descrizione del task è aggiornata.
+"
+
+usecase UC7 as "UC7 - Completare un task
+--
+Attore: Utente
+Precondizioni: Esiste almeno un task nel gruppo.
+Sequenza principale:
+1. L'utente seleziona la casella di controllo accanto al task.
+2. Il sistema aggiorna lo stato grafico della casella rendendo il task completato.
+Sequenze alternative:
+A1. L'utente deseleziona la casella: il sistema ripristina lo stato non completato.
+Postcondizioni: Lo stato di completamento del task è aggiornato nell'interfaccia.
+"
+
+usecase UC8 as "UC8 - Rimuovere un task dal gruppo
+--
+Attore: Utente
+Precondizioni: Esiste almeno un task nel gruppo.
+Sequenza principale:
+1. L'utente preme il pulsante '-' del task.
+2. Il sistema rimuove il task dal layout del gruppo.
+3. Il sistema nasconde ed elimina successivamente il componente del task.
+4. Il sistema aggiorna il contatore 'n/10' del gruppo.
+Sequenze alternative:
+A1. Nessuna sequenza alternativa prevista.
+Postcondizioni: Il task non è più visibile nel gruppo e il contatore è aggiornato.
+"
+
+usecase UC9 as "UC9 - Eliminare un gruppo di task
+--
+Attore: Utente
+Precondizioni: Esiste almeno un gruppo di task.
+Sequenza principale:
+1. L'utente apre il menu del gruppo tramite il pulsante a tre punti.
+2. L'utente seleziona Delete.
+3. Il sistema elimina il componente del gruppo dal programma.
+Sequenze alternative:
+A1. Nessuna sequenza alternativa prevista.
+Postcondizioni: Il gruppo e i task contenuti non sono più presenti nell'interfaccia.
+"
+@enduml
